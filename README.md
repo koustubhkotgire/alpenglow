@@ -225,8 +225,33 @@ Add these screenshots to a `screenshots` directory and reference them in this RE
 - Owner customer and order management page
 
 Example:
-
+Login Page 
 <img width="1919" height="949" alt="1" src="https://github.com/user-attachments/assets/790c26c2-3074-4df3-a284-8639667061b7" />
+
+<img width="1919" height="948" alt="2" src="https://github.com/user-attachments/assets/9b1026fa-5878-4a7d-9f4a-62cb417fe086" />
+
+<img width="1919" height="946" alt="3" src="https://github.com/user-attachments/assets/6aadf2a5-08a4-4967-9eb3-18e5d1514594" />
+
+User Login
+
+<img width="1893" height="947" alt="1 png" src="https://github.com/user-attachments/assets/90f4b112-0e86-42d1-b100-4b4ade8f65f0" />
+
+<img width="1896" height="950" alt="2" src="https://github.com/user-attachments/assets/fcff9581-c6ee-489b-bcb7-15b46d9ddbd3" />
+
+<img width="1919" height="943" alt="Cart" src="https://github.com/user-attachments/assets/3ddb61f3-90d6-4b43-9752-018ba77c77eb" />
+
+<img width="1911" height="936" alt="orders" src="https://github.com/user-attachments/assets/24f2e9d1-e7e4-40e4-9a29-b1f252a7ec71" />
+
+Owner Login
+
+<img width="1919" height="946" alt="Orders" src="https://github.com/user-attachments/assets/c562246e-99b0-47f0-8ab6-ea0f821aea9e" />
+
+<img width="1919" height="947" alt="Owner Dashboard-1" src="https://github.com/user-attachments/assets/b9d884f8-1b43-412b-9db5-53fc5d4c6bcb" />
+
+<img width="1919" height="947" alt="Owner Dashboard-2" src="https://github.com/user-attachments/assets/1669905f-d9c1-4f71-b1fc-80503885e183" />
+
+<img width="1904" height="948" alt="Owner Dashboard-3" src="https://github.com/user-attachments/assets/1ce8f474-307f-4a8c-824b-db1cb6af8cb7" />
+
 
 ```markdown
 ### Shop Page
