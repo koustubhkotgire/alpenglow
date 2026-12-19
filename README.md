@@ -222,6 +222,10 @@ Change this account and password before deploying publicly.
 - Owner product management form
 - Owner customer and order management page
 
+Here is the Video Demonstation google drive link of the project 
+https://drive.google.com/file/d/10yz_cn56ye0IDEyCNx2YnPED_6RcczrT/view?usp=sharing
+
+
 Example:
 Login Page 
 <img width="1919" height="949" alt="1" src="https://github.com/user-attachments/assets/790c26c2-3074-4df3-a284-8639667061b7" />
