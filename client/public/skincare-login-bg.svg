@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="110" y1="85" x2="1790" y2="1120" gradientUnits="userSpaceOnUse"><stop stop-color="#E9E0D0"/><stop offset=".48" stop-color="#D7C8B3"/><stop offset="1" stop-color="#9EAA91"/></linearGradient>
+    <linearGradient id="arch" x1="1250" y1="120" x2="1710" y2="1020" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F1E8"/><stop offset="1" stop-color="#B6B998"/></linearGradient>
+    <linearGradient id="amber" x1="1352" y1="500" x2="1512" y2="1035" gradientUnits="userSpaceOnUse"><stop stop-color="#D49A60" stop-opacity=".85"/><stop offset="1" stop-color="#8A5938" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="glass" x1="1535" y1="408" x2="1690" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF6" stop-opacity=".78"/><stop offset=".52" stop-color="#D6E3D0" stop-opacity=".65"/><stop offset="1" stop-color="#8D9A7F" stop-opacity=".88"/></linearGradient>
+    <linearGradient id="cream" x1="1120" y1="688" x2="1325" y2="982" gradientUnits="userSpaceOnUse"><stop stop-color="#F8F1E4"/><stop offset="1" stop-color="#DCC7A9"/></linearGradient>
+    <linearGradient id="tube" x1="1000" y1="445" x2="1120" y2="915" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F3E9"/><stop offset="1" stop-color="#C7C4AA"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="855" x2="1920" y2="1199" gradientUnits="userSpaceOnUse"><stop stop-color="#B29B7D"/><stop offset=".55" stop-color="#D1B997"/><stop offset="1" stop-color="#8F987F"/></linearGradient>
+    <filter id="shadow" x="820" y="300" width="1030" height="870" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="soft" x="-100" y="-100" width="2200" height="1400" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1920v1200H0z"/>
+  <ellipse cx="1400" cy="430" rx="560" ry="450" fill="#F7EAD7" fill-opacity=".38" filter="url(#soft)"/>
+  <path d="M1190 862V445c0-205 134-337 340-337s340 132 340 337v417h-680Z" fill="url(#arch)" fill-opacity=".88"/>
+  <path d="M1264 862V470c0-164 102-275 266-275s266 111 266 275v392h-532Z" fill="#C5C8AD" fill-opacity=".48"/>
+  <circle cx="1465" cy="341" r="113" fill="#F6D7AA" fill-opacity=".6"/>
+  <path d="M0 905c250-80 468-72 690-12 249 68 422 83 665 10 205-62 369-92 565-21v318H0V905Z" fill="url(#table)"/>
+  <ellipse cx="1385" cy="1005" rx="470" ry="80" fill="#544B3B" fill-opacity=".27" filter="url(#shadow)"/>
+  <!-- sculptural botanical stems -->
+  <g stroke="#60745B" stroke-width="11" stroke-linecap="round" opacity=".8">
+    <path d="M260 1050c84-197 100-385 40-607M282 760c-98-55-154-135-171-234M306 651c92-65 144-151 156-258M281 860c95-26 174-79 237-158"/>
+    <path d="M1830 1050c-81-191-87-360-17-560M1807 785c-96-45-148-111-169-203M1800 660c84-66 128-148 131-247M1822 900c-88-25-157-72-211-144"/>
+  </g>
+  <g fill="#7F9471" opacity=".84">
+    <ellipse cx="179" cy="552" rx="36" ry="103" transform="rotate(-47 179 552)"/><ellipse cx="452" cy="421" rx="35" ry="106" transform="rotate(24 452 421)"/><ellipse cx="511" cy="708" rx="34" ry="100" transform="rotate(38 511 708)"/><ellipse cx="213" cy="796" rx="31" ry="90" transform="rotate(-62 213 796)"/>
+    <ellipse cx="1652" cy="572" rx="36" ry="101" transform="rotate(-46 1652 572)"/><ellipse cx="1931" cy="472" rx="32" ry="99" transform="rotate(25 1931 472)"/><ellipse cx="1616" cy="755" rx="33" ry="96" transform="rotate(-37 1616 755)"/><ellipse cx="1895" cy="850" rx="31" ry="92" transform="rotate(61 1895 850)"/>
+  </g>
+  <g fill="#A9B28C" opacity=".78"><ellipse cx="137" cy="654" rx="28" ry="82" transform="rotate(-63 137 654)"/><ellipse cx="387" cy="525" rx="28" ry="78" transform="rotate(59 387 525)"/><ellipse cx="1739" cy="693" rx="29" ry="85" transform="rotate(55 1739 693)"/><ellipse cx="1880" cy="604" rx="27" ry="77" transform="rotate(-58 1880 604)"/></g>
+  <!-- wide skincare tube -->
+  <g transform="rotate(-7 1058 700)">
+    <rect x="1004" y="478" width="119" height="383" rx="40" fill="url(#tube)" stroke="#F7F1E5" stroke-width="5"/>
+    <path d="M1018 529h91" stroke="#B6B39D" stroke-width="3"/>
+    <rect x="1030" y="858" width="68" height="46" rx="8" fill="#78836C"/>
+    <text x="1064" y="659" fill="#65745D" font-family="Georgia,serif" font-size="16" letter-spacing="3" text-anchor="middle">ALPENGLOW</text>
+    <text x="1064" y="698" fill="#767B68" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="middle">GENTLE CLEANSE</text>
+    <circle cx="1064" cy="753" r="24" fill="#D3B99A" fill-opacity=".5"/>
+  </g>
+  <!-- amber serum bottle with dropper -->
+  <g>
+    <rect x="1365" y="493" width="157" height="482" rx="37" fill="url(#amber)" stroke="#E7C799" stroke-opacity=".7" stroke-width="4"/>
+    <rect x="1391" y="446" width="105" height="69" rx="16" fill="#D9D0BD"/>
+    <rect x="1420" y="380" width="47" height="73" rx="18" fill="#EEE8D9"/>
+    <rect x="1432" y="337" width="23" height="55" rx="11" fill="#F6F0E4"/>
+    <path d="M1391 611h105v191h-105z" fill="#F3EADB" fill-opacity=".89"/>
+    <text x="1443" y="674" fill="#59654F" font-family="Georgia,serif" font-size="17" letter-spacing="3" text-anchor="middle">ALPENGLOW</text>
+    <text x="1443" y="710" fill="#7D806D" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" text-anchor="middle">BOTANICAL SERUM</text>
+    <path d="M1411 744h64" stroke="#B4A78C" stroke-width="2"/>
+    <text x="1443" y="774" fill="#7D806D" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">30 ML · DAILY CARE</text>
+  </g>
+  <!-- translucent green glass bottle -->
+  <g>
+    <rect x="1547" y="538" width="159" height="402" rx="39" fill="url(#glass)" stroke="#F4F4E9" stroke-opacity=".9" stroke-width="5"/>
+    <rect x="1581" y="488" width="91" height="67" rx="15" fill="#D9D4C1"/>
+    <rect x="1596" y="455" width="61" height="42" rx="10" fill="#F1E9D8"/>
+    <rect x="1570" y="647" width="113" height="147" rx="10" fill="#F3F0E5" fill-opacity=".88"/>
+    <text x="1627" y="701" fill="#59654F" font-family="Georgia,serif" font-size="15" letter-spacing="2" text-anchor="middle">ALPENGLOW</text>
+    <text x="1627" y="737" fill="#7D806D" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5" text-anchor="middle">DAILY HYDRATION</text>
+    <path d="M1627 755v21" stroke="#A8AD98" stroke-width="2"/>
+  </g>
+  <!-- cream jar -->
+  <g>
+    <ellipse cx="1240" cy="918" rx="125" ry="29" fill="#6F674F" fill-opacity=".2"/>
+    <rect x="1127" y="745" width="221" height="190" rx="52" fill="url(#cream)" stroke="#FFF8EA" stroke-width="5"/>
+    <rect x="1115" y="716" width="245" height="55" rx="23" fill="#F7F1E6" stroke="#E5D9C6" stroke-width="4"/>
+    <path d="M1153 825h169" stroke="#D1C3AB" stroke-width="2"/>
+    <text x="1237" y="860" fill="#64715A" font-family="Georgia,serif" font-size="17" letter-spacing="2" text-anchor="middle">ALPENGLOW</text>
+    <text x="1237" y="891" fill="#898775" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" text-anchor="middle">CLOUD CREAM</text>
+  </g>
+  <g fill="#E7D7B9" opacity=".7"><circle cx="898" cy="917" r="6"/><circle cx="930" cy="947" r="4"/><circle cx="1736" cy="978" r="7"/><circle cx="1766" cy="1002" r="4"/><circle cx="1190" cy="1021" r="5"/></g>
+  <path d="M0 0h1920v1200H0z" fill="#26362D" fill-opacity=".12"/>
+</svg>
