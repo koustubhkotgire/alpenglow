@@ -226,6 +226,8 @@ Add these screenshots to a `screenshots` directory and reference them in this RE
 
 Example:
 
+<img width="1919" height="949" alt="1" src="https://github.com/user-attachments/assets/790c26c2-3074-4df3-a284-8639667061b7" />
+
 ```markdown
 ### Shop Page
 
