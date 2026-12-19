@@ -253,23 +253,6 @@ Owner Login
 <img width="1904" height="948" alt="Owner Dashboard-3" src="https://github.com/user-attachments/assets/1ce8f474-307f-4a8c-824b-db1cb6af8cb7" />
 
 
-```markdown
-### Shop Page
-
-![Alpenglow shop page](screenshots/shop-page.png)
-
-### Owner Dashboard
-
-![Alpenglow owner dashboard](screenshots/owner-dashboard.png)
-```
-
-You can also create a short video demonstration and add a link:
-
-```markdown
-## Demonstration
-
-[Watch the Alpenglow demonstration](https://your-demo-video-link)
-```
 
 ## AI Development Experience
 
