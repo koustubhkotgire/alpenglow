@@ -211,8 +211,6 @@ Change this account and password before deploying publicly.
 
 ## Screenshots or Demonstration
 
-Add these screenshots to a `screenshots` directory and reference them in this README:
-
 - Customer registration page
 - Customer login page
 - Separate owner login page
