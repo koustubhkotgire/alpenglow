@@ -1,96 +1,310 @@
-# Alpenglow Skin
+# Alpenglow Skincare Store
 
-A MERN-stack skincare store. Shoppers browse products by concern (**Acne, Pigmentation, Cleanser, Sunscreen**), register / sign in, add items to a cart and place orders. Everything (users, products, orders) is stored in MongoDB.
+**GitHub Repository:** `https://github.com/koustubhkotgire/alpenglow`
 
-## Problem it solves
-Choosing skincare is confusing. Alpenglow organises products by the skin concern they treat, so a shopper can go straight from "I have acne" to relevant products and check out.
+## Project Name and Description
 
-## Features
-- Register with first name, last name, mobile number, email and password; all stored in MongoDB (email and mobile must be unique)
-- Sign in with email **or** mobile number: the account is looked up in MongoDB and the password is checked against the bcrypt hash; JWT session, "Remember me" switches between persistent and session login
-- Product catalogue with category filter (with live counts), text search and price/newest sorting
-- Product detail page with ingredients and stock
-- Cart (saved in the browser), delivery form, order placement for signed-in users
-- Order history per user
-- Owner dashboard for managing products, viewing customers and orders, and updating order/payment status
-- Cash-on-delivery checkout (no online payment gateway)
-- Server-side validation, central error handling, atomic stock updates, prices always re-read from MongoDB at checkout
+**Alpenglow** is a MERN-stack skincare shopping application. Customers can browse skincare products, filter them by concern, view product details, maintain a cart, place Cash-on-Delivery orders, and review order history.
 
-## Tech stack
-MongoDB + Mongoose, Express.js, React 18 (Vite, React Router), Node.js, JWT, bcryptjs
+The owner receives a separate admin interface for managing products, customers, orders, payment status, and delivery status.
 
-## Architecture
+## Features and Functionality
+
+### Customer Features
+
+- Register and sign in using email or mobile number.
+- Separate customer and owner login areas.
+- Remember-me and session-based authentication.
+- Browse products by:
+  - Acne
+  - Pigmentation
+  - Cleanser
+  - Sunscreen
+- Search products and sort by price or newest additions.
+- View product descriptions, ingredients, size, stock, and image.
+- Add products to a persistent cart.
+- Update or remove cart quantities.
+- Enter delivery information and place orders.
+- Pay using **Cash on Delivery only**.
+- View personal order history and order/payment status.
+
+### Owner Features
+
+- Secure owner login restricted to accounts with the `admin` role.
+- View store products, orders, and registered customers.
+- Add new products.
+- Edit existing product names, brands, categories, prices, stock, sizes, images, ingredients, and descriptions.
+- Delete products.
+- View customer and delivery details.
+- Update order status:
+  - Placed
+  - Shipped
+  - Delivered
+  - Cancelled
+- Update COD payment status:
+  - Pending
+  - Paid
+- Changes made in the owner dashboard are reflected on the customer-facing catalogue.
+
+## Technologies Used
+
+- React 18
+- Vite
+- React Router
+- JavaScript
+- HTML and CSS
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT authentication
+- bcryptjs password hashing
+- CORS
+- Unsplash and custom SVG artwork
+- Visual Studio Code
+- Git and GitHub
+- GitHub Copilot / Code0
+
+## Application Architecture
+
+```text
+Customer / Owner Browser
+          |
+          | HTTP and JSON
+          |
+Vite React Client
+  http://localhost:5173
+          |
+          | /api proxy
+          |
+Express REST API
+  http://localhost:5000
+          |
+          | Mongoose
+          |
+MongoDB
+  users
+  products
+  orders
 ```
-client (React, :5173)  --/api proxy-->  server (Express, :5000)  -->  MongoDB
-  pages/ components/ context/            routes/ models/ middleware/
+
+### Main Collections
+
+- **users** – customer and owner details, hashed passwords, and roles.
+- **products** – catalogue information, stock, prices, images, and categories.
+- **orders** – order items, delivery address, user reference, COD payment status, and delivery status.
+
+### Folder Structure
+
+```text
+alpenglow/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── api.js
+│       └── App.jsx
+└── server/
+    ├── config/
+    ├── middleware/
+    ├── models/
+    ├── routes/
+    ├── utils/
+    ├── seed.js
+    └── server.js
 ```
-| Collection | Purpose |
-|---|---|
-| users | firstName, lastName, mobile (unique), email (unique), hashed password, role |
-| products | name, category (enum), price, stock, ingredients |
-| orders | user ref, item snapshot (name, price, qty), address, total, status |
 
-### API
-| Method | Endpoint | Auth |
-|---|---|---|
-| POST | /api/auth/register, /api/auth/login | public |
-| GET | /api/auth/me | user |
-| POST | /api/auth/owner-login | owner/admin |
-| GET | /api/products (?category, ?search, ?sort) | public |
-| GET | /api/products/categories, /api/products/:id | public |
-| POST / PUT / DELETE | /api/products, /api/products/:id | admin |
-| POST | /api/orders | user |
-| GET | /api/orders/mine | user |
-| GET | /api/admin/users, /api/admin/orders | owner/admin |
-| PATCH | /api/admin/orders/:id | owner/admin |
+## Setup and Installation
 
-## Setup
-Requirements: Node 18+, and MongoDB running locally **or** a free MongoDB Atlas connection string.
+### Requirements
+
+- Node.js 18 or newer
+- MongoDB locally or a MongoDB Atlas connection
+- Git
+- A modern browser
+
+### 1. Clone the Repository
 
 ```bash
-# 1. API
-cd server
-npm install
-cp .env.example .env      # then edit MONGO_URI and JWT_SECRET
-npm run seed:owner         # creates/updates owner in MongoDB without resetting products
-npm run seed:product-images # fills missing product images without resetting the catalogue
-npm run seed              # loads 12 products + admin user (admin@alpenglow.test / admin123)
-npm run dev               # http://localhost:5000
-
-# 2. Client (new terminal)
-cd client
-npm install
-npm run dev               # http://localhost:5173
+git clone https://github.com/koustubhkotgire/alpenglow.git
+cd alpenglow
 ```
 
-## Manual test checklist
-- [ ] Register with first name, last name, mobile and email, then sign out and sign in again with email, then with mobile
-- [ ] Register with a mobile number that already exists → "mobile number is already registered"
-- [ ] Register with the same email → "already registered" error
-- [ ] Wrong password → "Incorrect email or password"
-- [ ] Filter by each category; search "serum"; sort by price
-- [ ] Add to cart, change quantity, remove, refresh page (cart persists)
-- [ ] Check out while signed out → redirected to login, then back to cart
-- [ ] Place an order, see it under Orders, confirm stock dropped in MongoDB
-- [ ] Order more than the stock → clear error
-- [ ] Call POST /api/products as a normal user → 403
+### 2. Configure and Run the Server
 
-## Owner access
-Set `OWNER_FIRST_NAME`, `OWNER_LAST_NAME`, `OWNER_MOBILE`, `OWNER_EMAIL` and `OWNER_PASSWORD` in `server/.env`, then run `npm run seed:owner` from the server directory. The script creates or updates the matching MongoDB user with the admin role and hashed password, without deleting products. Sign in at `/owner-login` (also available at `/login-ownerlogin`) and open the owner dashboard at `/owner`.
+```bash
+cd server
+npm install
+```
 
-## Known limitations
-- "Forgot password" is a UI placeholder; there is no social sign-in
-- Mobile validation assumes 10-digit Indian numbers (optional +91)
-- If you ran the earlier version, drop the old `users` collection in MongoDB (it used a single `name` field)
-- No payment gateway; orders are placed as "cash on delivery"
-- No automated tests yet
+Create .env:
 
-## Screenshots
-_Add screenshots of login, shop and cart here._
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/alpenglow
+JWT_SECRET=replace-with-a-long-random-secret
+CLIENT_URL=http://localhost:5173
+OWNER_FIRST_NAME=Store
+OWNER_LAST_NAME=Owner
+OWNER_MOBILE=9000000000
+OWNER_EMAIL=owner@alpenglow.test
+OWNER_PASSWORD=replace-with-a-strong-password
+```
 
-## AI development experience (Code0)
-_Fill this in honestly from your own use of the Code0 extension. Suggested format for each of 3–5 tasks:_
+Seed the owner account and database:
 
-| Task | How Code0 helped | What I verified myself | Outcome |
-|---|---|---|---|
-| e.g. Order checkout API | ... | ... | ... |
+```bash
+npm run seed:owner
+npm run seed
+npm run seed:product-images
+```
+
+Start the API:
+
+```bash
+npm run dev
+```
+
+API address:
+
+```text
+http://localhost:5000
+```
+
+### 3. Configure and Run the Client
+
+Open a second terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
+
+## Running the Application
+
+1. Open `http://localhost:5173`.
+2. Browse products on the shop page.
+3. Register or sign in as a customer.
+4. Add products to the cart.
+5. Enter delivery details and place a COD order.
+6. Open the customer orders page to track the order.
+7. Open `http://localhost:5173/owner-login` for owner access.
+8. Use the owner dashboard to manage products and orders.
+
+Example seeded owner account:
+
+```text
+Email: admin@alpenglow.test
+Password: admin123
+```
+
+Change this account and password before deploying publicly.
+
+## Screenshots or Demonstration
+
+Add these screenshots to a `screenshots` directory and reference them in this README:
+
+- Customer registration page
+- Customer login page
+- Separate owner login page
+- Shop page with category filters
+- Product details page
+- Shopping cart and COD option
+- Customer order history
+- Owner dashboard overview
+- Owner product management form
+- Owner customer and order management page
+
+Example:
+
+```markdown
+### Shop Page
+
+![Alpenglow shop page](screenshots/shop-page.png)
+
+### Owner Dashboard
+
+![Alpenglow owner dashboard](screenshots/owner-dashboard.png)
+```
+
+You can also create a short video demonstration and add a link:
+
+```markdown
+## Demonstration
+
+[Watch the Alpenglow demonstration](https://your-demo-video-link)
+```
+
+## AI Development Experience
+
+GitHub Copilot/Code0 was used as an AI programming assistant while developing and debugging Alpenglow. It helped analyze the existing MERN structure, identify suitable files, generate implementation plans, modify React and Express code, and verify updates.
+
+The final functionality was reviewed and tested by checking diagnostics and running the Vite production build. AI-generated code was not treated as final until its integration and syntax were verified.
+
+### Specific Code0 Tasks
+
+1. **Cash-on-Delivery checkout**
+   - Added the COD payment option.
+   - Added payment method and payment status fields to MongoDB orders.
+   - Updated the cart and order history interfaces.
+
+2. **Owner dashboard and role security**
+   - Created an admin-only dashboard route.
+   - Added owner login handling.
+   - Added protected APIs for users, orders, product management, and order updates.
+
+3. **Owner/customer session separation**
+   - Identified that customer and owner sessions shared one token key.
+   - Added separate customer and owner token storage.
+   - Updated logout handling so signing out one account does not sign out the other.
+
+4. **Unique and aesthetic product images**
+   - Added a product-image mapping system.
+   - Assigned a distinct skincare image to every seeded product.
+   - Added automatic image assignment for owner-created products.
+   - Created a custom local skincare still-life SVG for the login and shop backgrounds.
+
+5. **Full-page visual design and validation**
+   - Added fixed, full-screen shop and owner-background imagery.
+   - Added translucent cards and responsive styling for readability.
+   - Added React and server syntax diagnostics.
+   - Ran the Vite production build and MongoDB image verification.
+
+## API Summary
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Customer |
+| POST | `/api/auth/owner-login` | Owner |
+| GET | `/api/auth/me` | Authenticated |
+| GET | `/api/products` | Public |
+| GET | `/api/products/categories` | Public |
+| GET | `/api/products/:id` | Public |
+| POST/PUT/DELETE | `/api/products` | Owner |
+| POST | `/api/orders` | Customer |
+| GET | `/api/orders/mine` | Customer |
+| GET | `/api/admin/users` | Owner |
+| GET | `/api/admin/orders` | Owner |
+| PATCH | `/api/admin/orders/:id` | Owner |
+
+## Deployment Notes
+
+Before deployment:
+
+- Replace the JWT secret.
+- Replace the seeded owner password.
+- Restrict MongoDB network access.
+- Add MongoDB Atlas or a hosted database URL.
+- Configure production CORS origins.
+- Add image hosting or upload storage for owner-added products.
+- Run the client production build and serve it with an appropriate hosting provider.
